@@ -650,7 +650,9 @@
   .stay-price strong{ color:var(--olive); font-size:16px; }
   .stay-tier{ letter-spacing:1px; color:var(--gold); font-weight:600; margin-right:6px; }
   .stay-tier span{ color:rgba(185,168,143,.45); }
-  .stay-links{ display:flex; gap:12px; font-size:13px; }
+  .stay-links{ display:flex; flex-wrap:wrap; gap:6px 12px; font-size:13px; }
+  .stay-links a{ white-space:nowrap; }
+  #stay-map .leaflet-tile-pane{ filter: sepia(.28) saturate(.75) brightness(1.03); }
   .stay-links a{ color:var(--olive); text-decoration:none; border-bottom:1px solid var(--rose); }
   .stay-links a:hover{ border-color:var(--olive); }
   .stay-tags{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
@@ -1666,9 +1668,9 @@
     function initMap() {
       var touch = ('ontouchstart' in window);
       map = L.map('stay-map', { scrollWheelZoom: false, dragging: !touch, tap: false, zoomControl: true });
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        maxZoom: 18, subdomains: 'abcd',
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(map);
 
       var home = L.marker([VENUE.lat, VENUE.lng], {
