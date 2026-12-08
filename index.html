@@ -65,6 +65,7 @@
   }
   nav a:hover{ color:var(--olive); }
   .nav-toggle{ display:none; background:none; border:none; font-size:26px; color:var(--olive); cursor:pointer; }
+  @media (min-width:701px) and (max-width:1020px){ nav ul{ gap:16px; } nav a{ font-size:12.5px; letter-spacing:0.02em; } }
 
   @media (max-width: 700px){
     nav ul{
@@ -301,6 +302,7 @@
   body.locked nav{ display:none; }
   body.locked #harmonogram,
   body.locked #info,
+  body.locked #ubytovani,
   body.locked #hudba,
   body.locked #fotky,
   body.locked #schranka-casu{ display:none; }
@@ -591,6 +593,84 @@
     border:1px solid var(--stone); border-radius:999px; padding:7px 16px; background:var(--cream);
   }
   .map-links a:hover{ border-color:var(--olive); }
+
+  /* Ubytování */
+  #ubytovani{ max-width:1100px; }
+  .stay-options{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-bottom:54px; }
+  @media (max-width:820px){ .stay-options{ grid-template-columns:1fr; } }
+  .stay-opt{
+    background:white; border:1px solid rgba(75,46,31,0.15); border-radius:10px; padding:24px 24px 18px;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .stay-opt:hover{ transform:translateY(-3px); box-shadow:0 14px 30px rgba(51,40,33,0.08); }
+  .stay-opt-ico{ font-size:28px; line-height:1; margin-bottom:10px; }
+  .stay-opt h3{ color:var(--olive); font-size:22px; margin:0 0 8px; font-weight:600; }
+  .stay-opt p{ margin:0; font-size:14.5px; }
+
+  .stay-explorer{ background:var(--ivory); border-radius:14px; padding:28px; }
+  @media (max-width:600px){ .stay-explorer{ padding:18px 14px; } }
+  .stay-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px; }
+  .stay-head h3{ margin:0; color:var(--olive); font-size:26px; font-weight:600; }
+  .stay-filters{ display:flex; flex-wrap:wrap; gap:8px; }
+  .stay-chip{
+    font-family:'Work Sans',sans-serif; font-size:13px; letter-spacing:.03em; cursor:pointer;
+    background:white; color:var(--olive); border:1px solid var(--stone); border-radius:999px; padding:6px 14px;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .stay-chip:hover{ border-color:var(--olive); }
+  .stay-chip.active{ background:var(--olive); color:white; border-color:var(--olive); }
+
+  .stay-body{ display:grid; grid-template-columns: 1.15fr 1fr; gap:20px; align-items:start; }
+  @media (max-width:860px){ .stay-body{ grid-template-columns:1fr; } }
+  #stay-map{
+    height:520px; border-radius:10px; overflow:hidden; border:1px solid rgba(75,46,31,0.18);
+    background:#e8e2d3; position:sticky; top:90px; z-index:1;
+  }
+  @media (max-width:860px){ #stay-map{ height:320px; position:relative; top:0; } }
+
+  .stay-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; max-height:520px; overflow-y:auto; padding-right:4px; }
+  @media (max-width:860px){ .stay-list{ max-height:none; overflow:visible; padding-right:0; } }
+  .stay-card{
+    background:white; border:1px solid rgba(75,46,31,0.14); border-radius:10px; padding:16px 18px;
+    display:grid; grid-template-columns:34px 1fr; gap:12px; cursor:pointer;
+    transition: border-color .2s, box-shadow .2s, transform .2s, opacity .3s;
+  }
+  .stay-card:hover, .stay-card.active{ border-color:var(--gold); box-shadow:0 10px 24px rgba(51,40,33,0.10); transform:translateY(-2px); }
+  .stay-card.hidden{ display:none; }
+  .stay-num{
+    width:30px; height:30px; border-radius:50%; background:var(--olive); color:white;
+    display:flex; align-items:center; justify-content:center; font-weight:600; font-size:14px;
+  }
+  .stay-card.active .stay-num{ background:var(--gold); }
+  .stay-card h4{ margin:0; font-family:'Cormorant Garamond',serif; font-size:21px; color:var(--olive); font-weight:600; line-height:1.2; }
+  .stay-meta{ font-size:12.5px; color:var(--wood); text-transform:uppercase; letter-spacing:.05em; margin:2px 0 6px; }
+  .stay-desc{ font-size:14px; margin:0 0 10px; }
+  .stay-row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+  .stay-price{ font-size:14px; color:var(--charcoal); }
+  .stay-price strong{ color:var(--olive); font-size:16px; }
+  .stay-tier{ letter-spacing:1px; color:var(--gold); font-weight:600; margin-right:6px; }
+  .stay-tier span{ color:rgba(185,168,143,.45); }
+  .stay-links{ display:flex; gap:12px; font-size:13px; }
+  .stay-links a{ color:var(--olive); text-decoration:none; border-bottom:1px solid var(--rose); }
+  .stay-links a:hover{ border-color:var(--olive); }
+  .stay-tags{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+  .stay-tag{ font-size:11.5px; background:#f6f1e6; color:var(--wood); border-radius:4px; padding:2px 8px; }
+  .stay-note{ font-size:12.5px; color:var(--wood); margin:16px 2px 0; }
+
+  /* Leaflet markery */
+  .stay-pin{
+    width:30px; height:30px; border-radius:50% 50% 50% 0; transform:rotate(-45deg);
+    background:var(--olive); border:2px solid white; box-shadow:0 3px 8px rgba(0,0,0,.3);
+    display:flex; align-items:center; justify-content:center; transition: background .2s;
+  }
+  .stay-pin b{ transform:rotate(45deg); color:white; font:600 13px 'Work Sans',sans-serif; }
+  .stay-pin.active{ background:var(--gold); }
+  .stay-home{
+    width:44px; height:44px; border-radius:50%; background:var(--gold); border:3px solid white;
+    box-shadow:0 4px 12px rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center; font-size:20px;
+  }
+  .leaflet-popup-content{ font-family:'Work Sans',sans-serif; font-size:13px; margin:10px 14px; }
+  .leaflet-popup-content strong{ font-family:'Cormorant Garamond',serif; font-size:17px; color:var(--olive); }
 </style>
 </head>
 <body>
@@ -604,6 +684,7 @@
       <li><a href="#rsvp">RSVP</a></li>
       <li><a href="#harmonogram">Harmonogram</a></li>
       <li><a href="#info">Info</a></li>
+      <li><a href="#ubytovani">Ubytování</a></li>
       <li><a href="#hudba">Hudba</a></li>
       <li><a href="#fotky">Fotky</a></li>
       <li><a href="#schranka-casu">Schránka času</a></li>
@@ -800,6 +881,47 @@
       <p class="map-links"><a href="https://mapy.cz/zakladni?q=Statek%20V%C4%9B%C5%BEn%C3%ADkov%2C%20V%C4%9B%C5%BEn%C3%ADkov%2048%2C%20Slavo%C5%A1ov" target="_blank" rel="noopener">📍 Mapy.cz</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Statek%20V%C4%9B%C5%BEn%C3%ADkov%2C%20V%C4%9B%C5%BEn%C3%ADkov%2048%2C%20285%2022%20Slavo%C5%A1ov" target="_blank" rel="noopener">📍 Google Mapy</a></p>
       <iframe loading="lazy" src="https://www.google.com/maps?q=Statek+V%C4%9B%C5%BEn%C3%ADkov%2C+V%C4%9B%C5%BEn%C3%ADkov+48%2C+Slavo%C5%A1ov&output=embed"></iframe>
     </div>
+  </div>
+</section>
+
+<section id="ubytovani">
+  <h2>Ubytování</h2>
+  <p class="section-sub">Kde složit hlavu</p>
+
+  <div class="stay-options">
+    <div class="stay-opt">
+      <div class="stay-opt-ico" aria-hidden="true">🏡</div>
+      <h3>Přímo na statku</h3>
+      <p>Pokojů je na statku jen pár. Pokud o některý stojíte, zaškrtněte to v RSVP. Zhruba 4–6 týdnů před svatbou vám napíšeme, jestli to vyšlo.</p>
+    </div>
+    <div class="stay-opt">
+      <div class="stay-opt-ico" aria-hidden="true">⛺</div>
+      <h3>Stan, obytňák, auto</h3>
+      <p>Na statku můžete i stanovat nebo přespat v obytňáku či autě. Stačí to označit v RSVP, ať víme, s kolika z vás počítat.</p>
+    </div>
+    <div class="stay-opt">
+      <div class="stay-opt-ico" aria-hidden="true">🛏️</div>
+      <h3>V okolí</h3>
+      <p>Kdo chce mít jistotu, zarezervujte si nocleh v okolí sami. Platí si ho každý sám. Je to srpnový víkend, tak raději s předstihem.</p>
+    </div>
+  </div>
+
+  <div class="stay-explorer">
+    <div class="stay-head">
+      <h3>Tipy na ubytování v okolí</h3>
+      <div class="stay-filters" role="group" aria-label="Filtrovat ubytování">
+        <button type="button" class="stay-chip active" data-filter="all">Vše</button>
+        <button type="button" class="stay-chip" data-filter="penzion">Penziony</button>
+        <button type="button" class="stay-chip" data-filter="hotel">Hotely</button>
+        <button type="button" class="stay-chip" data-filter="skupina">Pro partu</button>
+        <button type="button" class="stay-chip" data-filter="levne">Nejlevnější</button>
+      </div>
+    </div>
+    <div class="stay-body">
+      <div id="stay-map" aria-label="Mapa ubytování v okolí statku"></div>
+      <ul class="stay-list" id="stay-list"></ul>
+    </div>
+    <p class="stay-note">Ceny jsou orientační, za pokoj pro dva na noc, podle nabídek na náš termín z prosince 2026. Vzdálenosti jsou vzdušnou čarou, cesta autem je o kousek delší. Kliknutím na místo ho najdete na mapě.</p>
   </div>
 </section>
 
@@ -1215,7 +1337,7 @@
   </details>
   <details>
     <summary>Je možné zůstat přes noc?</summary>
-    <p>Kapacita ubytování přímo na místě je omezená, ale budeme se snažit vyhovět úplně všem. V RSVP formuláři nám napište, jestli ubytování chcete — cca 4–6 týdnů před svatbou vám pak přijde e-mail, jestli budete bydlet přímo na statku, nebo vám ubytování zajistíme v okolí. A pokud chcete vlastní dobrodružství, na místě je možné i stanovat nebo přespat v obytňáku/autě — stačí nám dát vědět.</p>
+    <p>Ano! Na statku je pár pokojů a dá se tu i stanovat nebo přespat v obytňáku. Pokud chcete jistotu, zarezervujte si nocleh v okolí. Všechny možnosti i tipy na ubytování najdete v sekci <a href="#ubytovani">Ubytování</a>.</p>
   </details>
   <details>
     <summary>Jaké bude počasí / co když bude pršet?</summary>
@@ -1399,5 +1521,193 @@
   });
 </script>
 
+
+<script>
+  // Ubytování v okolí - interaktivní mapa (Leaflet) + karty s filtry.
+  // Údaje o místech upravuj v poli STAYS. Ceny = orientačně za pokoj pro 2 os. na noc.
+  (function () {
+    var VENUE = { name: 'Statek Věžníkov', lat: 49.7695612, lng: 15.1740078 };
+    var STAYS = [
+      { id: 'ostrov', name: 'Zámeček Ostrov', town: 'Ostrov u Zbraslavic', type: 'penzion', km: 1.4,
+        lat: 49.7683302, lng: 15.1932315, tier: 2, price: 'od cca 1 900 Kč',
+        desc: 'Nejbližší možnost, kousek od statku. Malý penzion v zámečku se zahradou a společnou kuchyní, hosté ho moc chválí.',
+        tags: ['nejblíž', 'kuchyňka', 'zahrada'], web: 'https://www.booking.com/hotel/cz/zamecek-ostrov-ostrov.cs.html',
+        filters: ['penzion'] },
+      { id: 'sborovna', name: 'Penzion Sborovna', town: 'Zbraslavice', type: 'penzion', km: 4.8,
+        lat: 49.8122279, lng: 15.1824357, tier: 1, price: 'cca 600 Kč / os. při pronájmu celého penzionu',
+        desc: 'Penzion s 8 pokoji až pro 25 lidí. Ideální, když se domluví celá parta a vezme ho celý.',
+        tags: ['pro partu', 'až 25 osob'], web: '',
+        filters: ['penzion', 'skupina', 'levne'] },
+      { id: 'hubert', name: 'Hotel Svatý Hubert', town: 'Zbraslavice', type: 'hotel', km: 5.2,
+        lat: 49.8152985, lng: 15.1900524, tier: 2, price: 'cena na dotaz',
+        desc: 'Rodinný hotel s 9 pokoji a restaurací, kde dobře vaří. Snídaně je v ceně.',
+        tags: ['snídaně v ceně', 'restaurace'], web: 'https://www.hotel-hubert.cz',
+        filters: ['hotel'] },
+      { id: 'podzamkem', name: 'Penzion Pod Zámkem', town: 'Zruč nad Sázavou', type: 'penzion', km: 5.8,
+        lat: 49.7440627, lng: 15.1035587, tier: 2, price: 'cca 1 650 Kč',
+        desc: 'Útulný penzion kousek od zámku ve Zruči. Má společnou kuchyňku a parkování a skvělé hodnocení.',
+        tags: ['hodnocení 9+', 'kuchyňka', 'parkování'], web: 'https://www.booking.com/hotel/cz/penzion-pod-zamkem-zruc-nad-sazavou.cs.html',
+        filters: ['penzion'] },
+      { id: 'zruc', name: 'Hotel ZRUČ', town: 'Zruč nad Sázavou', type: 'hotel', km: 6.8,
+        lat: 49.743143, lng: 15.089006, tier: 2, price: 'cca 1 500 Kč',
+        desc: 'Hotel na náměstí ve Zruči s restaurací. Klasika bez překvapení.',
+        tags: ['restaurace', 'centrum Zruče'], web: 'https://www.hotelzruc.cz',
+        filters: ['hotel'] },
+      { id: 'rakosi', name: 'Kemp Rákosí', town: 'Zruč nad Sázavou', type: 'kemp', km: 6.8,
+        lat: 49.739601, lng: 15.0922106, tier: 1, price: 'nejlevnější varianta, cena na dotaz',
+        desc: 'Chatky, sruby a hostel u Sázavy, celkem asi 100 lůžek. Pro ty, komu stačí postel a dobrá parta.',
+        tags: ['chatky', 'hostel', 'pro partu'], web: '',
+        filters: ['skupina', 'levne'] }
+    ];
+
+    var listEl = document.getElementById('stay-list');
+    if (!listEl) return;
+
+    function fmtKm(km) { return 'cca ' + String(km).replace('.', ',') + ' km'; }
+    function mapyUrl(s) { return 'https://mapy.cz/zakladni?q=' + encodeURIComponent(s.name + ', ' + s.town); }
+    function routeUrl(s) {
+      return 'https://www.google.com/maps/dir/?api=1&origin=' + s.lat + ',' + s.lng +
+        '&destination=' + VENUE.lat + ',' + VENUE.lng + '&travelmode=driving';
+    }
+    function tierHtml(t) {
+      var on = '', off = '';
+      for (var i = 0; i < 3; i++) { if (i < t) on += 'Kč '; else off += 'Kč '; }
+      return '<span class="stay-tier" title="cenová hladina">' + on.trim() + (off ? ' <span>' + off.trim() + '</span>' : '') + '</span>';
+    }
+    function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+    // Karty
+    STAYS.forEach(function (s, i) {
+      var li = document.createElement('li');
+      li.className = 'stay-card';
+      li.dataset.id = s.id;
+      li.tabIndex = 0;
+      li.innerHTML =
+        '<div class="stay-num">' + (i + 1) + '</div>' +
+        '<div>' +
+          '<h4>' + esc(s.name) + '</h4>' +
+          '<div class="stay-meta">' + esc(s.town) + ' · ' + fmtKm(s.km) + '</div>' +
+          '<p class="stay-desc">' + esc(s.desc) + '</p>' +
+          '<div class="stay-tags">' + s.tags.map(function (t) { return '<span class="stay-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+          '<div class="stay-row">' +
+            '<div class="stay-price">' + tierHtml(s.tier) + '<strong>' + esc(s.price) + '</strong></div>' +
+            '<div class="stay-links">' +
+              (s.web ? '<a href="' + s.web + '" target="_blank" rel="noopener">Web / rezervace</a>' : '') +
+              '<a href="' + mapyUrl(s) + '" target="_blank" rel="noopener">Mapy.cz</a>' +
+              '<a href="' + routeUrl(s) + '" target="_blank" rel="noopener">Trasa na statek</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      listEl.appendChild(li);
+    });
+
+    var map = null, markers = {};
+
+    function setActive(id, fromMap) {
+      document.querySelectorAll('.stay-card').forEach(function (c) { c.classList.toggle('active', c.dataset.id === id); });
+      Object.keys(markers).forEach(function (k) {
+        var el = markers[k].getElement && markers[k].getElement();
+        if (el) { var pin = el.querySelector('.stay-pin'); if (pin) pin.classList.toggle('active', k === id); }
+      });
+      if (map && markers[id]) {
+        if (!fromMap) map.flyTo(markers[id].getLatLng(), 13, { duration: 0.8 });
+        markers[id].openPopup();
+      }
+      if (fromMap) {
+        var card = document.querySelector('.stay-card[data-id="' + id + '"]');
+        if (card && window.innerWidth > 860) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    listEl.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      var card = e.target.closest('.stay-card');
+      if (card) setActive(card.dataset.id, false);
+    });
+    listEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.classList.contains('stay-card')) setActive(e.target.dataset.id, false);
+    });
+
+    // Filtry
+    document.querySelectorAll('.stay-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var f = chip.dataset.filter;
+        document.querySelectorAll('.stay-chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+        var visible = [];
+        STAYS.forEach(function (s) {
+          var show = f === 'all' || s.filters.indexOf(f) !== -1;
+          var card = document.querySelector('.stay-card[data-id="' + s.id + '"]');
+          if (card) card.classList.toggle('hidden', !show);
+          if (map && markers[s.id]) {
+            if (show) { markers[s.id].addTo(map); visible.push(markers[s.id].getLatLng()); }
+            else markers[s.id].remove();
+          }
+        });
+        if (map && visible.length) {
+          visible.push(L.latLng(VENUE.lat, VENUE.lng));
+          map.flyToBounds(L.latLngBounds(visible).pad(0.2), { duration: 0.8, maxZoom: 13 });
+        }
+      });
+    });
+
+    // Mapa - načte se až když se sekce objeví (web je do února zamčený a sekce skrytá)
+    function loadLeaflet(cb) {
+      if (window.L) return cb();
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+      document.head.appendChild(css);
+      var js = document.createElement('script');
+      js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+      js.onload = cb;
+      document.head.appendChild(js);
+    }
+
+    function initMap() {
+      var touch = ('ontouchstart' in window);
+      map = L.map('stay-map', { scrollWheelZoom: false, dragging: !touch, tap: false, zoomControl: true });
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 18, subdomains: 'abcd',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      }).addTo(map);
+
+      var home = L.marker([VENUE.lat, VENUE.lng], {
+        icon: L.divIcon({ className: '', html: '<div class="stay-home">💍</div>', iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -22] }),
+        zIndexOffset: 1000
+      }).addTo(map).bindPopup('<strong>' + VENUE.name + '</strong><br>Tady se bereme!');
+
+      var all = [home.getLatLng()];
+      STAYS.forEach(function (s, i) {
+        var m = L.marker([s.lat, s.lng], {
+          icon: L.divIcon({ className: '', html: '<div class="stay-pin"><b>' + (i + 1) + '</b></div>', iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28] })
+        }).addTo(map).bindPopup('<strong>' + esc(s.name) + '</strong><br>' + esc(s.town) + ' · ' + fmtKm(s.km) + '<br>' + esc(s.price));
+        m.on('click', function () { setActive(s.id, true); });
+        markers[s.id] = m;
+        all.push(m.getLatLng());
+      });
+      map.fitBounds(L.latLngBounds(all).pad(0.15));
+      if (touch) {
+        // Na mobilu jde mapou hýbat dvěma prsty, jedním prstem se stránka normálně posouvá
+        map.getContainer().addEventListener('touchstart', function (e) {
+          if (e.touches.length > 1) map.dragging.enable(); else map.dragging.disable();
+        }, { passive: true });
+      }
+      setTimeout(function () { map.invalidateSize(); }, 200);
+    }
+
+    var mapEl = document.getElementById('stay-map');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) {
+          io.disconnect();
+          loadLeaflet(initMap);
+        }
+      }, { rootMargin: '300px' });
+      io.observe(mapEl);
+    } else {
+      loadLeaflet(initMap);
+    }
+  })();
+</script>
 </body>
 </html>
