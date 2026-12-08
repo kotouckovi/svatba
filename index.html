@@ -794,7 +794,7 @@
       <a class="calendar-btn" id="gcal-add" href="#" target="_blank" rel="noopener">📅 Google kalendář</a>
       <a class="calendar-btn" id="ics-add" href="#">📅 Apple / Outlook (.ics)</a>
     </div>
-    <p class="locked-note" id="locked-note" style="display:none;">Celý web otevřeme začátkem února. Víte už teď, že přijedete? Dejte nám vědět 💌</p>
+    <p class="locked-note" id="locked-note" style="display:none;">Heslo najdete ve svatebním oznámení. Víte už teď, že přijedete? Dejte nám vědět 💌</p>
     <p class="locked-note" id="locked-rsvp-cta" style="display:none;"><a href="#rsvp">Vyplnit RSVP →</a></p>
   </div>
 </section>
@@ -1445,11 +1445,10 @@
 </footer>
 
 <script>
-  // Save-the-date gate: rest of the site (harmonogram/info/RSVP/FAQ) stays hidden
-  // until the unlock date. Change UNLOCK_DATE here if the timing shifts.
+  // Zámek webu: bez hesla z oznámení je vidět jen kniha, RSVP a FAQ. Heslo platí napořád
+  // (automatické otevření k datu je vypnuté).
   // Add ?preview to the URL to bypass the lock for testing (e.g. wedding_preview.html?preview) -
   // guests using the normal link still see the save-the-date gate as usual.
-  var UNLOCK_DATE = new Date("2027-02-01T00:00:00");
   var isPreview = window.location.search.indexOf('preview') !== -1;
   if (isPreview) document.body.classList.add('preview');
   // Sekce Fotky (nahrávání fotek hosty) se ukáže až ve svatební víkend.
@@ -1458,7 +1457,7 @@
   }
   var alreadyPwUnlocked = false;
   try { alreadyPwUnlocked = localStorage.getItem('kmPasswordUnlocked') === '1'; } catch (e) {}
-  if (!isPreview && !alreadyPwUnlocked && new Date() < UNLOCK_DATE) {
+  if (!isPreview && !alreadyPwUnlocked) {
     document.body.classList.add('locked');
     document.getElementById('std-badge').style.display = 'block';
     document.getElementById('locked-note').style.display = 'block';
@@ -1794,7 +1793,7 @@
       });
     });
 
-    // Mapa - načte se až když se sekce objeví (web je do února zamčený a sekce skrytá)
+    // Mapa - načte se až když se sekce objeví (bez hesla je sekce skrytá)
     function loadLeaflet(cb) {
       if (window.L) return cb();
       var css = document.createElement('link');
