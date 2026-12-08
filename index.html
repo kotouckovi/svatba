@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Kačka a Míša se berou! 28. srpna 2027, Statek Věžníkov. Harmonogram, info pro hosty a RSVP.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kotouckovi.cz/">
@@ -115,6 +116,12 @@
   }
   .countdown .num{ font-size:32px; font-family:'Cormorant Garamond',serif; color:var(--olive); font-weight:600; display:block; }
   .countdown .lbl{ font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--wood); }
+  @media (max-width:520px){
+    .countdown{ flex-wrap:nowrap; gap:8px; }
+    .countdown div{ min-width:0; flex:1 1 0; padding:12px 4px; }
+    .countdown .num{ font-size:26px; }
+    .countdown .lbl{ font-size:10px; letter-spacing:0.03em; }
+  }
 
   /* Save-the-date gate (before site unlocks) */
   .std-badge{
@@ -135,7 +142,8 @@
 
   /* Opening-book reveal, shown instead of the hero content while locked */
   .hero-content{ transition: opacity .7s ease; }
-  .hero-content.pending{ opacity: 0; }
+  .hero-content.pending{ opacity: 0; position:absolute; visibility:hidden; pointer-events:none; }
+  .book-scene .locked-note{ margin-top:18px; }
 
   .book-scene{
     width: 100%; max-width: 660px; margin: 0 auto; text-align:center;
@@ -636,7 +644,9 @@
     transition: border-color .2s, box-shadow .2s, transform .2s, opacity .3s;
   }
   .stay-card:hover, .stay-card.active{ border-color:var(--gold); box-shadow:0 10px 24px rgba(51,40,33,0.10); transform:translateY(-2px); }
-  .stay-card.hidden{ display:none; }
+  .stay-card.hidden, .stay-card.folded{ display:none; }
+  .stay-more{ display:block; margin:12px auto 0; background:white; color:var(--olive); border:1px solid var(--stone); border-radius:999px; padding:8px 18px; font:500 13px 'Work Sans',sans-serif; cursor:pointer; }
+  @media (min-width:861px){ .stay-more{ display:none !important; } .stay-card.folded{ display:grid; } }
   .stay-num{
     width:30px; height:30px; border-radius:50%; background:var(--olive); color:white;
     display:flex; align-items:center; justify-content:center; font-weight:600; font-size:14px;
@@ -724,7 +734,7 @@
     <p class="book-hint" id="book-hint">Zadejte heslo z pozvánky a otevřete knihu</p>
     <div class="pw-form" id="pw-form">
       <div class="pw-row">
-        <input type="text" id="pw-input" class="pw-input" placeholder="heslo" autocomplete="off" inputmode="text">
+        <input type="text" id="pw-input" class="pw-input" placeholder="heslo" aria-label="Heslo z pozvánky" autocomplete="off" inputmode="text">
         <button type="button" id="pw-submit" class="pw-btn">Odemknout</button>
       </div>
       <p class="pw-error" id="pw-error" style="display:none;">To bohužel není ono — zkuste to znovu 💭</p>
@@ -798,10 +808,10 @@
     <fieldset>
       <legend>Kde budete spát?</legend>
       <div class="toggle-group">
-        <label><input type="radio" name="ubytovani" value="ano" required> Potřebuji pokoj</label>
+        <label><input type="radio" name="ubytovani" value="ano" required> Chci pokoj na statku</label>
         <label><input type="radio" name="ubytovani" value="stan"> Vlastní stan</label>
         <label><input type="radio" name="ubytovani" value="obytnak"> Obytňák / auto</label>
-        <label><input type="radio" name="ubytovani" value="ne"> Nepotřebuji</label>
+        <label><input type="radio" name="ubytovani" value="ne"> Nepotřebuji / zařídím si v okolí</label>
       </div>
     </fieldset>
     </div>
@@ -813,10 +823,11 @@
     <button type="submit">Odeslat RSVP</button>
   </form>
   <p id="rsvp-status" role="status"></p>
+  <p class="rsvp-privacy" style="text-align:center;font-size:0.8rem;color:var(--wood);margin:0.4rem 0 0;">Vaše údaje použijeme jen k organizaci svatby a po ní je smažeme.</p>
   <p style="text-align:center;font-size:0.85rem;color:var(--olive-light);margin-top:0.5rem;">Potřebujete svou odpověď opravit nebo změnit? Napište na <a href="mailto:kotouckovi27@gmail.com" style="color:var(--olive-light);">kotouckovi27@gmail.com</a>.</p>
 </section>
 
-<section id="pocitadlo">
+<section id="pocitadlo" style="display:none;">
   <h2>Kolik nás už bude</h2>
   <p class="section-sub">Živě se plní podle vašich odpovědí</p>
   <div class="heart-counter-wrap">
@@ -846,7 +857,7 @@
       <div><div class="day-label">Pátek</div><div class="day-sub">27. 8.</div></div>
       <ul>
         <li>Kdo chce, může dorazit už v pátek — žádný speciální program neplánujeme, je to jen prostor pro klidné sladění, seznámení a pro ty, kdo si chtějí přiložit ruku k dílu</li>
-        <li>S ubytováním se budeme snažit vyjít vstříc úplně všem — kdo chce, může stanovat, přijet obytňákem, nebo si zajistit nocleh mimo areál</li>
+        <li>Kde a jak se dá přespat, najdete v sekci <a href="#ubytovani">Ubytování</a></li>
         <li>Neformální večer pro už přítomné, 20:00–22:00</li>
       </ul>
     </div>
@@ -926,6 +937,7 @@
     <div class="stay-body">
       <div id="stay-map" aria-label="Mapa ubytování v okolí statku"></div>
       <ul class="stay-list" id="stay-list"></ul>
+      <button type="button" class="stay-more" id="stay-more" style="display:none;">Zobrazit další tipy ↓</button>
     </div>
     <p class="stay-note">Ceny jsou orientační, u hotelů a penzionů za pokoj pro dva na noc, u Airbnb za celé ubytování na noc. Vycházejí z nabídek na náš termín z prosince 2026. U Airbnb je poloha na mapě jen přibližná. Vzdálenosti jsou vzdušnou čarou, cesta autem je o kousek delší. Kliknutím na místo ho najdete na mapě.</p>
   </div>
@@ -957,6 +969,7 @@
     var countEl = document.getElementById('heart-count');
     if (!fillRect || !countEl) return;
 
+    var MIN_GUESTS_TO_SHOW = 10;
     function setHeart(confirmed) {
       var pct = Math.max(0, Math.min(1, confirmed / TARGET_GUESTS));
       var fillHeight = 90 * pct;
@@ -980,8 +993,12 @@
 
     fetch(RSVP_ENDPOINT + '?stats=1')
       .then(function (r) { return r.json(); })
-      .then(function (data) { setHeart(data.confirmed || 0); })
-      .catch(function () { setHeart(0); });
+      .then(function (data) {
+        var n = data.confirmed || 0;
+        // Počítadlo ukazujeme až od 10 potvrzených hostů, nula působí smutně
+        if (n >= MIN_GUESTS_TO_SHOW) { document.getElementById('pocitadlo').style.display = ''; setHeart(n); }
+      })
+      .catch(function () {});
   });
 
   // Fotky od hostů - upload (s klientským zmenšením) + živá galerie (polling).
@@ -1397,6 +1414,12 @@
     if (pageMono && siteLogo) { pageMono.src = siteLogo.src; }
 
     heroContent.classList.add('pending');
+    // Poznámka o únoru a odkaz na RSVP patří pod knihu, ne do skrytého obsahu
+    var pwFormEl = document.getElementById('pw-form');
+    if (pwFormEl) {
+      pwFormEl.appendChild(document.getElementById('locked-note'));
+      pwFormEl.appendChild(document.getElementById('locked-rsvp-cta'));
+    }
     bookScene.style.display = 'block';
 
     var CORRECT_PASSWORDS = ['leontynka', 'leontyna']; // heslo z tajenky: Leontýnka (porovnává se bez diakritiky, mezer a velikosti písmen)
@@ -1630,8 +1653,20 @@
     });
 
     var map = null, markers = {};
+    // Na mobilu ukazujeme jen první 4 karty, zbytek po kliknutí na "Zobrazit další"
+    var MOBILE_SHOW = 4, expanded = false, moreBtn = document.getElementById('stay-more');
+    function applyFold() {
+      var visible = [].slice.call(document.querySelectorAll('.stay-card:not(.hidden)'));
+      visible.forEach(function (c, i) { c.classList.toggle('folded', !expanded && i >= MOBILE_SHOW); });
+      document.querySelectorAll('.stay-card.hidden').forEach(function (c) { c.classList.remove('folded'); });
+      if (moreBtn) moreBtn.style.display = (!expanded && visible.length > MOBILE_SHOW) ? '' : 'none';
+    }
+    if (moreBtn) moreBtn.addEventListener('click', function () { expanded = true; applyFold(); });
+    applyFold();
 
     function setActive(id, fromMap) {
+      var target = document.querySelector('.stay-card[data-id="' + id + '"]');
+      if (target && target.classList.contains('folded')) { expanded = true; applyFold(); }
       document.querySelectorAll('.stay-card').forEach(function (c) { c.classList.toggle('active', c.dataset.id === id); });
       Object.keys(markers).forEach(function (k) {
         var el = markers[k].getElement && markers[k].getElement();
@@ -1671,6 +1706,7 @@
             else markers[s.id].remove();
           }
         });
+        applyFold();
         if (map && visible.length) {
           visible.push(L.latLng(VENUE.lat, VENUE.lng));
           map.flyToBounds(L.latLngBounds(visible).pad(0.2), { duration: 0.8, maxZoom: 13 });
