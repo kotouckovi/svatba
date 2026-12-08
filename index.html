@@ -666,7 +666,11 @@
     display:flex; align-items:center; justify-content:center; transition: background .2s;
   }
   .stay-pin b{ transform:rotate(45deg); color:white; font:600 13px 'Work Sans',sans-serif; }
+  .stay-pin.airbnb{ background:#B5654E; }
   .stay-pin.active{ background:var(--gold); }
+  .stay-card.airbnb .stay-num{ background:#B5654E; }
+  .stay-card.airbnb.active .stay-num{ background:var(--gold); }
+  .stay-tag.ab{ background:#B5654E; color:white; }
   .stay-home{
     width:44px; height:44px; border-radius:50%; background:var(--gold); border:3px solid white;
     box-shadow:0 4px 12px rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center; font-size:20px;
@@ -915,6 +919,7 @@
         <button type="button" class="stay-chip active" data-filter="all">Vše</button>
         <button type="button" class="stay-chip" data-filter="penzion">Penziony</button>
         <button type="button" class="stay-chip" data-filter="hotel">Hotely</button>
+        <button type="button" class="stay-chip" data-filter="airbnb">Airbnb</button>
         <button type="button" class="stay-chip" data-filter="levne">Nejlevnější</button>
       </div>
     </div>
@@ -922,7 +927,7 @@
       <div id="stay-map" aria-label="Mapa ubytování v okolí statku"></div>
       <ul class="stay-list" id="stay-list"></ul>
     </div>
-    <p class="stay-note">Ceny jsou orientační, za pokoj pro dva na noc, podle nabídek na náš termín z prosince 2026. Vzdálenosti jsou vzdušnou čarou, cesta autem je o kousek delší. Kliknutím na místo ho najdete na mapě.</p>
+    <p class="stay-note">Ceny jsou orientační, u hotelů a penzionů za pokoj pro dva na noc, u Airbnb za celé ubytování na noc. Vycházejí z nabídek na náš termín z prosince 2026. U Airbnb je poloha na mapě jen přibližná. Vzdálenosti jsou vzdušnou čarou, cesta autem je o kousek delší. Kliknutím na místo ho najdete na mapě.</p>
   </div>
 </section>
 
@@ -1554,7 +1559,33 @@
         lat: 49.739601, lng: 15.0922106, tier: 1, price: 'nejlevnější varianta, cena na dotaz',
         desc: 'Chatky, sruby a hostel u Sázavy, celkem asi 100 lůžek. Pro ty, komu stačí postel a dobrá parta.',
         tags: ['chatky', 'hostel', 'pro partu'], web: '',
-        filters: ['skupina', 'levne'] }
+        filters: ['skupina', 'levne'] },
+      // --- Airbnb (souřadnice jsou přibližné, Airbnb přesnou adresu ukazuje až po rezervaci) ---
+      { id: 'ab-jurta', src: 'airbnb', name: 'Jurta na polosamotě', town: 'u Zruče nad Sázavou', type: 'airbnb', km: 3.3,
+        lat: 49.7639, lng: 15.1292, tier: 2, price: 'cca 2 900 Kč / noc za celou jurtu',
+        desc: 'Jurta v klidu na polosamotě se 4 lůžky a hodnocením 5,0. Nejbližší z Airbnb nabídek.',
+        tags: ['Airbnb', '4 lůžka', 'hodnocení 5,0'], web: 'https://www.airbnb.cz/rooms/966343931008718789',
+        filters: ['airbnb'] },
+      { id: 'ab-zbraslavice', src: 'airbnb', name: 'Útulný byt 2+kk', town: 'Zbraslavice', type: 'airbnb', km: 4.9,
+        lat: 49.81273, lng: 15.18739, tier: 2, price: 'cca 1 900 Kč / noc za celý byt',
+        desc: 'Celý byt pro dva přímo ve Zbraslavicích. Hosté ho milují, hodnocení 4,95 ze 167 recenzí.',
+        tags: ['Airbnb', 'celý byt', 'pro 2'], web: 'https://www.airbnb.cz/rooms/891776821740359284',
+        filters: ['airbnb'] },
+      { id: 'ab-horka', src: 'airbnb', name: 'Byt s výhledem na západ', town: 'Horka II', type: 'airbnb', km: 6.7,
+        lat: 49.71328, lng: 15.13888, tier: 1, price: 'cca 1 250 Kč / noc',
+        desc: 'Malý byt pro dva s výhledem do krajiny. Jedna z nejlevnějších možností v okolí.',
+        tags: ['Airbnb', 'pro 2'], web: 'https://www.airbnb.cz/rooms/1094843470612167805',
+        filters: ['airbnb', 'levne'] },
+      { id: 'ab-cejtice', src: 'airbnb', name: 'Velký apartmán', town: 'Čejtice', type: 'airbnb', km: 6.7,
+        lat: 49.71329, lng: 15.13884, tier: 1, price: 'cca 1 400 Kč / noc',
+        desc: 'Prostorný apartmán pro dva na jih od Zruče.',
+        tags: ['Airbnb', 'pro 2'], web: 'https://www.airbnb.cz/rooms/922086129625761560',
+        filters: ['airbnb', 'levne'] },
+      { id: 'ab-katlov', src: 'airbnb', name: 'Aurora Glamping Katlov', town: 'Katlov', type: 'airbnb', km: 7.2,
+        lat: 49.8184, lng: 15.2401, tier: 3, price: 'cca 4 150 Kč / noc za celý domek',
+        desc: 'Glampingový domek se 4 lůžky. Když chcete ze svatebního víkendu udělat malou dovolenou.',
+        tags: ['Airbnb', 'glamping', '4 lůžka'], web: 'https://www.airbnb.cz/rooms/1694127107523848272',
+        filters: ['airbnb'] }
     ];
 
     var listEl = document.getElementById('stay-list');
@@ -1576,7 +1607,7 @@
     // Karty
     STAYS.forEach(function (s, i) {
       var li = document.createElement('li');
-      li.className = 'stay-card';
+      li.className = 'stay-card' + (s.src === 'airbnb' ? ' airbnb' : '');
       li.dataset.id = s.id;
       li.tabIndex = 0;
       li.innerHTML =
@@ -1585,11 +1616,11 @@
           '<h4>' + esc(s.name) + '</h4>' +
           '<div class="stay-meta">' + esc(s.town) + ' · ' + fmtKm(s.km) + '</div>' +
           '<p class="stay-desc">' + esc(s.desc) + '</p>' +
-          '<div class="stay-tags">' + s.tags.map(function (t) { return '<span class="stay-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+          '<div class="stay-tags">' + s.tags.map(function (t) { return '<span class="stay-tag' + (t === 'Airbnb' ? ' ab' : '') + '">' + esc(t) + '</span>'; }).join('') + '</div>' +
           '<div class="stay-row">' +
             '<div class="stay-price">' + tierHtml(s.tier) + '<strong>' + esc(s.price) + '</strong></div>' +
             '<div class="stay-links">' +
-              (s.web ? '<a href="' + s.web + '" target="_blank" rel="noopener">Web / rezervace</a>' : '') +
+              (s.web ? '<a href="' + s.web + '" target="_blank" rel="noopener">' + (s.src === 'airbnb' ? 'Na Airbnb' : 'Web / rezervace') + '</a>' : '') +
               '<a href="' + mapyUrl(s) + '" target="_blank" rel="noopener">Mapy.cz</a>' +
               '<a href="' + routeUrl(s) + '" target="_blank" rel="noopener">Trasa na statek</a>' +
             '</div>' +
@@ -1676,7 +1707,7 @@
       var all = [home.getLatLng()];
       STAYS.forEach(function (s, i) {
         var m = L.marker([s.lat, s.lng], {
-          icon: L.divIcon({ className: '', html: '<div class="stay-pin"><b>' + (i + 1) + '</b></div>', iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28] })
+          icon: L.divIcon({ className: '', html: '<div class="stay-pin' + (s.src === 'airbnb' ? ' airbnb' : '') + '"><b>' + (i + 1) + '</b></div>', iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28] })
         }).addTo(map).bindPopup('<strong>' + esc(s.name) + '</strong><br>' + esc(s.town) + ' · ' + fmtKm(s.km) + '<br>' + esc(s.price));
         m.on('click', function () { setActive(s.id, true); });
         markers[s.id] = m;
