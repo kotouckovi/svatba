@@ -315,6 +315,9 @@
   body.locked #fotky,
   body.locked #schranka-casu{ display:none; }
 
+  /* Harmonogram – skrytý (smazat tyto 2 řádky pro zobrazení) */
+  #harmonogram, nav li:has(> a[href="#harmonogram"]){ display:none !important; }
+
   /* Harmonogram */
   #harmonogram{ background: var(--ivory); }
   .timeline{ display:flex; flex-direction:column; gap:0; }
