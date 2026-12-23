@@ -427,12 +427,19 @@
   }
   .calendar-btn:hover{ opacity:.82; border-color:var(--olive); }
 
-  .playlist-btn{
-    display:inline-block; background:#1DB954; color:white; text-decoration:none;
-    font-weight:600; font-size:15.5px; padding:15px 34px; border-radius:40px;
-    transition: opacity .2s;
+  #song-form{ text-align:left; display:flex; flex-direction:column; gap:16px; max-width:460px; margin:0 auto; }
+  #song-form label{ display:flex; flex-direction:column; gap:6px; font-size:13.5px; color:var(--wood); }
+  #song-form input{
+    border:1px solid var(--stone); border-radius:6px; padding:11px 12px; font-size:16px;
+    font-family:inherit; background:white; color:var(--charcoal);
   }
-  .playlist-btn:hover{ opacity:.88; }
+  #song-form button{
+    align-self:center; background:var(--olive); color:white; border:none; border-radius:30px;
+    padding:14px 32px; font-size:15.5px; font-weight:600; font-family:inherit; cursor:pointer; transition:opacity .2s;
+  }
+  #song-form button:hover{ opacity:.88; }
+  #song-form button:disabled{ opacity:.5; cursor:default; }
+  #song-status{ margin:14px 0 0; font-size:14.5px; color:var(--wood); min-height:20px; }
   .playlist-embed{ margin-top:34px; }
   .playlist-embed iframe{
     width:100%; height:380px; border:0; border-radius:12px;
@@ -988,8 +995,17 @@
   <h2>Hudební přání</h2>
   <p class="section-sub">Napište playlist večera s námi</p>
   <div class="hudba-box">
-    <p class="hudba-text">Jaká písnička na naší svatbě nesmí chybět? Ta z vašeho prvního tance, klasika, co zvedne celý parket, nebo prostě něco, co máte rádi. Přidejte ji do našeho společného playlistu – a až zahraje, čekáme vás na parketu.</p>
-    <a class="playlist-btn" href="https://open.spotify.com/playlist/0mLpdltuhoiStDSYZ3E42t?si=8e627483cc0b483c&amp;pt=6c914b5c3958ac481ddd11bce98882e4" target="_blank" rel="noopener">🎵 Přidat písničku do playlistu</a>
+    <p class="hudba-text">Jaká písnička na naší svatbě nesmí chybět? Ta z vašeho prvního tance, klasika, co zvedne celý parket, nebo prostě něco, co máte rádi. Napište nám ji, přidáme ji do svatebního playlistu – a až zahraje, čekáme vás na parketu.</p>
+    <form id="song-form">
+      <label>Písnička a interpret
+        <input type="text" id="song-pisnicka" maxlength="200" placeholder="např. ABBA – Dancing Queen" required>
+      </label>
+      <label>Vaše jméno
+        <input type="text" id="song-jmeno" maxlength="100" autocomplete="name" required>
+      </label>
+      <button type="submit" id="song-submit">🎵 Poslat písničku</button>
+    </form>
+    <p id="song-status" role="status"></p>
     <div class="playlist-embed">
       <iframe src="https://open.spotify.com/embed/playlist/0mLpdltuhoiStDSYZ3E42t?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Svatební playlist Kačka &amp; Míša"></iframe>
     </div>
@@ -1146,6 +1162,38 @@
         toggleBtn.textContent = expanded ? 'Zobrazit jen náhled ↑' : 'Zobrazit všechny fotky ↓';
       });
     }
+  });
+
+  // Hudební přání - písnička se uloží do tabulky na list „Písničky“.
+  document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('song-form');
+    var status = document.getElementById('song-status');
+    var button = document.getElementById('song-submit');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var songInput = document.getElementById('song-pisnicka');
+      var pisnicka = songInput.value.trim();
+      var jmeno = document.getElementById('song-jmeno').value.trim();
+      if (!pisnicka || !jmeno) { status.textContent = 'Vyplňte prosím písničku i jméno.'; return; }
+      button.disabled = true;
+      status.textContent = 'Odesílám…';
+      fetch(RSVP_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ type: 'song', pisnicka: pisnicka, jmeno: jmeno })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || res.song !== 'ok') throw new Error('song');
+          status.textContent = 'Díky, máme ji! Klidně pošlete další 🎶';
+          songInput.value = '';
+        })
+        .catch(function () {
+          status.textContent = 'Něco se nepovedlo, zkuste to prosím znovu.';
+        })
+        .then(function () { button.disabled = false; });
+    });
   });
 
   // Schránka času - vzkaz se jen uloží, nikde se zpětně nezobrazuje.
