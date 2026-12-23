@@ -1454,12 +1454,26 @@
   // guests using the normal link still see the save-the-date gate as usual.
   var isPreview = window.location.search.indexOf('preview') !== -1;
   if (isPreview) document.body.classList.add('preview');
+  // Měření návštěvnosti (GoatCounter): návštěvy přes ?preview se nepočítají.
+  window.goatcounter = { no_onload: isPreview };
+  function trackEvent(path, title) {
+    if (isPreview) return;
+    var tries = 0;
+    (function send() {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: path, title: title, event: true });
+      } else if (tries++ < 40) {
+        setTimeout(send, 250);
+      }
+    })();
+  }
   // Sekce Fotky (nahrávání fotek hosty) se ukáže až ve svatební víkend.
   if (!isPreview && new Date() < new Date("2027-08-27T00:00:00")) {
     document.body.classList.add('pre-wedding');
   }
   var alreadyPwUnlocked = false;
   try { alreadyPwUnlocked = localStorage.getItem('kmPasswordUnlocked') === '1'; } catch (e) {}
+  if (alreadyPwUnlocked) trackEvent('navrat-hosta', 'Návrat hosta (heslo už zadal dřív)');
   if (!isPreview && !alreadyPwUnlocked) {
     document.body.classList.add('locked');
     document.getElementById('std-badge').style.display = 'block';
@@ -1505,6 +1519,7 @@
     function tryUnlock() {
       if (CORRECT_PASSWORDS.indexOf(normalizePw(pwInput.value).replace(/\s+/g, '')) !== -1) {
         try { localStorage.setItem('kmPasswordUnlocked', '1'); } catch (e) {}
+        trackEvent('spravne-heslo', 'Zadáno správné heslo');
         pwError.style.display = 'none';
         document.body.classList.remove('locked');
         document.getElementById('std-badge').style.display = 'none';
@@ -1855,5 +1870,6 @@
     }
   })();
 </script>
+<script data-goatcounter="https://kotouckovi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
